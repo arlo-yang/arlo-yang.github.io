@@ -37,7 +37,7 @@ service:
 
 First-year Ph.D. student, [University of Edinburgh](https://www.ed.ac.uk/).
 
-Supervised by [Prof. Changjian Li](https://enigma-li.github.io/) <span class="advisor-affiliation" title="University of Edinburgh">(Edinburgh)</span> and [Prof. Hao Pan](https://haopan.github.io/) <span class="advisor-affiliation" title="Tsinghua University">(Tsinghua)</span>.
+Supervised by [Prof. Changjian Li](https://enigma-li.github.io/).
 
 <details class="intro-details" markdown="1">
 <summary>I study <strong>Articulated Object Generation</strong>. <span class="intro-more" aria-hidden="true">[...]</span><span class="intro-less" aria-hidden="true">[less]</span></summary>

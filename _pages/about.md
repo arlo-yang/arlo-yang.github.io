@@ -12,6 +12,12 @@ profile:
 selected_papers: true # includes a list of papers marked as "selected={true}"
 
 experience:
+  - institution: Alibaba Group
+    url: https://www.alibabagroup.com/en-US/
+    logo: alibaba.svg # https://commons.wikimedia.org/wiki/File:Alibaba_en_logo.svg (public domain)
+    role: Research Intern
+    location: Remote
+    details: "Mentored by [Prof. Hao Zhao](https://air.tsinghua.edu.cn/en/info/1046/1652.htm)."
   - institution: Tsinghua University
     url: https://www.tsinghua.edu.cn/en/
     logo: tsinghua.svg # https://en.wikipedia.org/wiki/File:Tsinghua_University_logo_and_wordmark_in_Chinese_and_English_characters.svg

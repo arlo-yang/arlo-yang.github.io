@@ -145,39 +145,6 @@ body.sticky-bottom-footer {
     margin-bottom: 0;
   }
 
-  .intro-details {
-    margin-bottom: 0.75rem;
-
-    summary {
-      cursor: pointer;
-      display: block;
-      line-height: 1.65;
-      list-style: none;
-
-      &::-webkit-details-marker { display: none; }
-      &::marker { content: ""; }
-    }
-
-    strong { font-weight: 400; }
-
-    p {
-      color: var(--global-text-color-light);
-      font-size: 1rem;
-      margin-top: 0.55rem;
-    }
-
-    .intro-more,
-    .intro-less {
-      color: var(--global-theme-color);
-      margin-left: 0.25rem;
-      white-space: nowrap;
-    }
-
-    .intro-less { display: none; }
-    &[open] .intro-more { display: none; }
-    &[open] .intro-less { display: inline; }
-  }
-
   .collab-note {
     border-left: 3px solid var(--global-theme-color);
     margin-top: 0.95rem;
@@ -308,12 +275,27 @@ body.sticky-bottom-footer {
       margin-bottom: 0;
     }
 
+    // Role on the left, years on the right, like the institution and location above.
+    .experience-role-row {
+      align-items: baseline;
+      display: grid;
+      gap: 0 1rem;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      margin-top: 0.15rem;
+    }
+
     .experience-role {
       color: var(--global-text-color-light);
       font-size: 0.9375rem;
       font-weight: 400;
       letter-spacing: 0.04em;
-      margin-top: 0.15rem;
+    }
+
+    .experience-years {
+      color: var(--global-text-color-light);
+      font-size: 0.9375rem;
+      font-style: italic;
+      white-space: nowrap;
     }
 
     .experience-with {
@@ -331,12 +313,14 @@ body.sticky-bottom-footer {
     justify-content: center;
   }
 
+  // Every logo spans the full column width, so none looks shorter than another;
+  // an entry's logo_scale fine-tunes one that still looks too heavy.
   .experience-logo {
     background: transparent;
     height: auto;
     max-width: 100%;
     object-fit: contain;
-    width: 160px;
+    width: calc(200px * var(--experience-logo-scale, 1));
   }
 
   .profile {
@@ -558,8 +542,6 @@ html[data-theme="dark"] .about-page .experience-logo {
       min-height: 0;
     }
 
-    .experience-logo { width: 160px; }
-
   }
 }
 
@@ -761,5 +743,10 @@ html[data-theme="dark"] .about-page .experience-logo {
     .publication-preview {
       aspect-ratio: 1.5 / 1;
     }
+  }
+
+  // On phones the dates take their own line, so the role keeps the full width.
+  .about-page .experience-list .experience-role-row {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

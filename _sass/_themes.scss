@@ -82,8 +82,9 @@ html[data-theme="dark"] {
   --global-code-bg-color: #{$code-bg-color-dark};
   --global-text-color: #{$grey-color-light};
   --global-text-color-light: #a4a4ab;
-  --global-theme-color: #80a6e7;
-  --global-hover-color: #80a6e7;
+  // Dark mode uses orange where light mode uses blue.
+  --global-theme-color: #ffa657;
+  --global-hover-color: #ffa657;
   --global-hover-text-color: #{$white-color};
   --global-footer-bg-color: #{$grey-color-light};
   --global-footer-text-color: #{$grey-color-dark};
@@ -94,12 +95,12 @@ html[data-theme="dark"] {
   --page-side-bg-color: #000000;
   --publication-button-bg-color: rgba(255, 255, 255, 0.045);
   --publication-button-border-color: rgba(230, 230, 230, 0.62);
-  --publication-button-hover-bg-color: rgba(128, 166, 231, 0.12);
+  --publication-button-hover-bg-color: rgba(255, 166, 87, 0.12);
   --publication-award-color: #ff4d4f;
-  --publication-highlight-bg-color: rgba(128, 166, 231, 0.16);
-  --publication-highlight-link-color: #9ab8ed;
-  --publication-highlight-muted-color: #b0b8c7;
-  --publication-highlight-border-color: rgba(38, 152, 186, 0.72);
+  --publication-highlight-bg-color: rgba(255, 166, 87, 0.1);
+  --publication-highlight-link-color: #ffb877;
+  --publication-highlight-muted-color: #bdb5ad;
+  --publication-highlight-border-color: rgba(255, 166, 87, 0.6);
   --global-back-to-top-bg-color: rgba(
     #{color.channel($white-color, "red", $space: rgb)},
     #{color.channel($white-color, "green", $space: rgb)},

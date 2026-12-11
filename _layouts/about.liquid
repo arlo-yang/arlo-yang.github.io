@@ -49,28 +49,36 @@ layout: default
       {% include selected_papers.liquid %}
     {% endif %}
 
-    {% if page.experience %}
-      <section class="experience" aria-labelledby="experience-heading">
-        <h2 id="experience-heading">Experience</h2>
-        <ul class="experience-list">
-          {% for entry in page.experience %}
-            <li class="experience-item">
-              <a class="experience-logo-slot" href="{{ entry.url }}" aria-label="{{ entry.institution }}">
-                <img class="experience-logo" src="{{ entry.logo | prepend: '/assets/img/institutions/' | relative_url }}" alt="{{ entry.institution }} logo" loading="lazy" decoding="async" width="180" height="56">
-              </a>
-              <div class="experience-info">
-                <div class="experience-heading">
-                  <h3><a href="{{ entry.url }}">{{ entry.institution }}</a></h3>
-                  <p class="experience-location">{{ entry.location }}</p>
+    {% comment %} Education and Experience share one layout. {% endcomment %}
+    {% assign timeline_sections = 'education,experience' | split: ',' %}
+    {% for section_key in timeline_sections %}
+      {% assign section_entries = page[section_key] %}
+      {% if section_entries %}
+        <section class="experience {{ section_key }}" aria-labelledby="{{ section_key }}-heading">
+          <h2 id="{{ section_key }}-heading">{{ section_key | capitalize }}</h2>
+          <ul class="experience-list">
+            {% for entry in section_entries %}
+              <li class="experience-item">
+                <a class="experience-logo-slot" href="{{ entry.url }}" aria-label="{{ entry.institution }}">
+                  <img class="experience-logo" src="{{ entry.logo | prepend: '/assets/img/institutions/' | relative_url }}" alt="{{ entry.institution }} logo" loading="lazy" decoding="async" width="200" height="56"{% if entry.logo_scale %} style="--experience-logo-scale: {{ entry.logo_scale }}"{% endif %}>
+                </a>
+                <div class="experience-info">
+                  <div class="experience-heading">
+                    <h3><a href="{{ entry.url }}">{{ entry.institution }}</a></h3>
+                    <p class="experience-location">{{ entry.location }}</p>
+                  </div>
+                  <div class="experience-role-row">
+                    <p class="experience-role">{{ entry.role }}</p>
+                    {% if entry.years %}<p class="experience-years">{{ entry.years }}</p>{% endif %}
+                  </div>
+                  {% if entry.details %}<div class="experience-with">{{ entry.details | markdownify }}</div>{% endif %}
                 </div>
-                <p class="experience-role">{{ entry.role }}</p>
-                <div class="experience-with">{{ entry.details | markdownify }}</div>
-              </div>
-            </li>
-          {% endfor %}
-        </ul>
-      </section>
-    {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    {% endfor %}
 
     {% if page.service %}
       <section class="service-activities" aria-labelledby="service-heading">

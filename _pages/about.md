@@ -11,25 +11,45 @@ profile:
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 
+education:
+  - institution: University of Edinburgh
+    url: https://www.ed.ac.uk/
+    logo: edinburgh.png # masthead logo of https://www.ed.ac.uk/, resized to 600px wide
+    role: Ph.D. Student, School of Informatics
+    years: Feb 2026 – Present
+    location: Edinburgh, UK
+    details: "Supervised by [Prof. Changjian Li](https://enigma-li.github.io/)."
+  - institution: University of Texas at Austin
+    url: https://www.utexas.edu/
+    logo: ut-austin.svg # https://www.utexas.edu/themes/coresite/coretheme/images/logo.svg
+    logo_scale: 0.98
+    role: Exchange Student, Electrical and Computer Engineering
+    years: Aug 2023 – May 2024
+    location: Austin, TX, USA
+    details: "Worked with [Dr. Yan Zheng](https://scholar.google.com/citations?user=HisV1uYAAAAJ) and [Prof. Zhangyang Wang](https://scholar.google.com/citations?user=pxFyKAIAAAAJ&hl=en)."
+  - institution: University of Edinburgh
+    url: https://www.ed.ac.uk/
+    logo: edinburgh.png
+    role: B.Eng. (Hons) in Electronics and Computer Science
+    years: Sep 2021 – May 2025
+    location: Edinburgh, UK
+    details: "First-Class Honours."
+
 experience:
   - institution: Alibaba Group
     url: https://www.alibabagroup.com/en-US/
     logo: alibaba.png # header logo of https://www.alibabagroup.com/en-US/
+    logo_scale: 0.98
     role: Research Intern
     location: Remote
     details: "Mentored by [Prof. Hao Zhao](https://air.tsinghua.edu.cn/en/info/1046/1652.htm)."
   - institution: Tsinghua University
     url: https://www.tsinghua.edu.cn/en/
     logo: tsinghua.svg # https://en.wikipedia.org/wiki/File:Tsinghua_University_logo_and_wordmark_in_Chinese_and_English_characters.svg
+    logo_scale: 0.98
     role: Visiting Student
     location: Beijing, China
     details: "Mentored by [Prof. Hao Pan](https://haopan.github.io/)."
-  - institution: University of Texas at Austin
-    url: https://www.utexas.edu/
-    logo: ut-austin.svg # https://www.utexas.edu/themes/coresite/coretheme/images/logo.svg
-    role: Exchange Student
-    location: Austin, TX, USA
-    details: "Worked with [Dr. Yan Zheng](https://scholar.google.com/citations?user=HisV1uYAAAAJ) and [Prof. Zhangyang Wang](https://scholar.google.com/citations?user=pxFyKAIAAAAJ&hl=en)."
 
 service:
   reviewer: "SIGGRAPH Asia, Eurographics, Computer Graphics Forum (CGF)"
@@ -45,11 +65,6 @@ First-year Ph.D. student, [University of Edinburgh](https://www.ed.ac.uk/).
 
 Supervised by [Prof. Changjian Li](https://enigma-li.github.io/).
 
-<details class="intro-details" markdown="1">
-<summary>I study <strong>Articulated Object Generation</strong>. <span class="intro-more" aria-hidden="true">[...]</span><span class="intro-less" aria-hidden="true">[less]</span></summary>
-
-Previously, I received my bachelor's degree with first-class honours from the [University of Edinburgh](https://www.ed.ac.uk/).
-
-</details>
+I study Articulated Object Generation.
 
 <p class="collab-note"><strong>Happy to discuss research and collaborations.</strong></p>

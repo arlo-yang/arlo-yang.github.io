@@ -1,3 +1,7 @@
+"chen":
+  - firstname: ["Junhao"]
+    url: https://yisuanwang.github.io/
+
 "cong":
   - firstname: ["Xiaoyan"]
     url: https://oliver-cong02.github.io/
@@ -9,6 +13,8 @@
 "li":
   - firstname: ["Changjian"]
     url: https://enigma-li.github.io/
+  - firstname: ["Chaojian"]
+    url: https://licj15.github.io/
 
 "liang":
   - firstname: ["Zhenxiao"]
@@ -29,6 +35,10 @@
     url: https://peihaowang.github.io/
   - firstname: ["Zhangyang"]
     url: https://scholar.google.com/citations?user=pxFyKAIAAAAJ&hl=en
+
+"zhang":
+  - firstname: ["Saining"]
+    url: https://sainingzhang.github.io/
 
 "zhao":
   - firstname: ["Hao"]

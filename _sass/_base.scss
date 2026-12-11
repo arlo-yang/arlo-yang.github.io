@@ -805,16 +805,10 @@ footer.sticky-bottom {
           font-style: normal;
         }
 
-        > span.more-authors {
-          color: var(--global-text-color-light);
-          border-bottom: 1px dashed var(--global-text-color-light);
-          cursor: pointer;
+        .author-name { white-space: nowrap; }
 
-          &:hover {
-            color: var(--global-text-color);
-            border-bottom: 1px dashed var(--global-text-color);
-          }
-        }
+        // The theme colours every span; this one only keeps a name together.
+        span.author-name { color: inherit; }
       }
 
       .links {

@@ -64,12 +64,38 @@
     <div class="title">{{ entry.title | regex_replace: '^([^:]+):', '<em>\1</em>:' }}</div>
     <!-- Author -->
     <div class="author">
+      {%- comment -%}
+        A list longer than max_author_limit shows only its first and last authors,
+        with "…" in between. The first group always reaches the site owner.
+      {%- endcomment -%}
       {%- assign author_array_size = entry.author_array | size -%}
-      {%- assign author_array_limit = author_array_size -%}
+      {%- assign author_head_count = author_array_size -%}
+      {%- assign author_tail_start = author_array_size -%}
       {%- if site.max_author_limit and author_array_size > site.max_author_limit -%}
-        {%- assign author_array_limit = site.max_author_limit -%}
+        {%- assign author_head_count = site.author_head_limit | default: 3 -%}
+        {%- assign author_tail_count = site.author_tail_limit | default: 2 -%}
+        {%- for author in entry.author_array -%}
+          {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+          {%- if site.scholar.last_name contains author_last_name -%}
+            {%- if site.scholar.first_name contains author.first -%}
+              {%- if forloop.index > author_head_count -%}
+                {%- assign author_head_count = forloop.index -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- assign author_tail_start = author_array_size | minus: author_tail_count -%}
+        {%- assign author_hidden_count = author_tail_start | minus: author_head_count -%}
+        {%- if author_hidden_count < 2 -%}
+          {%- assign author_head_count = author_array_size -%}
+          {%- assign author_tail_start = author_array_size -%}
+        {%- endif -%}
       {%- endif -%}
-      {%- for author in entry.author_array limit: author_array_limit -%}
+      {%- for author in entry.author_array -%}
+        {%- if forloop.index0 >= author_head_count and forloop.index0 < author_tail_start -%}
+          {%- if forloop.index0 == author_head_count -%},{{ ' ' }}…{%- endif -%}
+          {%- continue -%}
+        {%- endif -%}
         {%- assign author_is_self = false -%}
         {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
         {%- assign author_last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
@@ -88,43 +114,14 @@
             {%- endif -%}
           {%- endfor -%}
         {%- endif -%}
-        {%- capture author_name -%}{{ author.first }} {{ author_last_html }}{%- endcapture -%}
-        {%- unless forloop.first -%},&nbsp;{%- endunless -%}
-        {%- if forloop.last and forloop.length > 1 and author_array_limit == author_array_size -%}and&nbsp;{%- endif -%}
-        {%- if author_is_self -%}<strong>{{ author_name | strip }}</strong>{%- elsif coauthor_url -%}<a href="{{ coauthor_url }}">{{ author_name | strip }}</a>{%- else -%}{{ author_name | strip }}{%- endif -%}
+        {%- comment -%} .author-name keeps a name on one line; the list breaks between names. {%- endcomment -%}
+        {%- capture author_name -%}{{ author.first | strip }} {{ author_last_html | strip }}{%- endcapture -%}
+        {%- unless forloop.first -%}
+          {%- if forloop.length == 2 -%}{{ ' ' }}{%- else -%},{{ ' ' }}{%- endif -%}
+        {%- endunless -%}
+        {%- if forloop.last and forloop.length > 1 -%}and{{ ' ' }}{%- endif -%}
+        {%- if author_is_self -%}<strong class="author-name">{{ author_name }}</strong>{%- elsif coauthor_url -%}<a class="author-name" href="{{ coauthor_url }}">{{ author_name }}</a>{%- else -%}<span class="author-name">{{ author_name }}</span>{%- endif -%}
       {%- endfor -%}
-      {%- assign more_authors = author_array_size | minus: author_array_limit -%}
-
-      {%- assign more_authors_hide = 'more' -%}
-      {%- if more_authors > 0 -%}
-        {%- assign more_authors_show = '' -%}
-        {%- for author in entry.author_array offset: author_array_limit -%}
-          {%- assign more_authors_show = more_authors_show | append: author.first | append: ' ' | append: author.last -%}
-          {%- unless forloop.last -%}
-            {%- assign more_authors_show = more_authors_show | append: ', ' -%}
-          {%- endunless -%}
-        {%- endfor -%}
-        {%- assign more_authors_show = more_authors_show | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
-        , and
-        <span
-          class="more-authors"
-          title="click to view {{ more_authors_hide }}"
-          onclick="
-              var element = $(this);
-              element.attr('title', '');
-              var more_authors_text = element.text() == '{{ more_authors_hide }}' ? '{{ more_authors_show }}' : '{{ more_authors_hide }}';
-              var cursorPosition = 0;
-              var textAdder = setInterval(function(){
-                element.html(more_authors_text.substring(0, cursorPosition + 1));
-                if (++cursorPosition == more_authors_text.length){
-                  clearInterval(textAdder);
-                }
-            }, '{{ site.more_authors_animation_delay }}');
-          "
-        >
-          {{- more_authors_hide -}}
-        </span>
-      {% endif %}
       {% if entry.annotation %}
         <i
           class="fa-solid fa-circle-info ml-1"

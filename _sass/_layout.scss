@@ -726,8 +726,13 @@ html[data-theme="dark"] .about-page .experience-logo {
       justify-content: flex-start;
       min-height: var(--publication-preview-height);
       padding-bottom: var(--publication-info-inset);
-      padding-top: var(--publication-info-inset);
       width: auto;
+
+      // Lift the title's first line by its leading so the tops of its letters
+      // meet the preview's top edge instead of sitting ~10px below it.
+      > .title {
+        margin-top: -0.43em;
+      }
 
       .links {
         align-items: flex-end;

@@ -714,12 +714,6 @@ footer.sticky-bottom {
       > li:last-child { margin-bottom: 1rem; }
     }
 
-    // The year label sits over the top-right corner of each year's first entry,
-    // so keep that entry's title clear of it (highlighted entries are handled below).
-    > li:first-child .title {
-      @media (min-width: 992px) { padding-right: 4.5rem; }
-    }
-
     > li:first-child .publication-entry-highlight {
       margin-top: -2.5rem;
       padding-top: 3.35rem;

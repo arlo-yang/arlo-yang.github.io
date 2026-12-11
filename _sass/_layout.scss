@@ -739,11 +739,11 @@ html[data-theme="dark"] .about-page .experience-logo {
   }
 }
 
-@media (max-width: 991.98px) {
-  .publications {
-    h2.bibliography:not(:has(+ ol.bibliography > li:first-child .publication-entry-highlight)) {
-      margin-bottom: 0.75rem;
-    }
+// The year label sits on its own line above its group, except where the group
+// opens with a highlighted card, whose top-right corner holds the label.
+.publications {
+  h2.bibliography:not(:has(+ ol.bibliography > li:first-child .publication-entry-highlight)) {
+    margin-bottom: 0.75rem;
   }
 }
 

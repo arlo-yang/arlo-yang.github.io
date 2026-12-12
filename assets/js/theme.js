@@ -1,14 +1,15 @@
 // Has to be in the head tag, otherwise a flicker effect will occur.
 
 // Toggle between light and dark themes.
+// Only a click on the toggle is remembered; otherwise the page follows the device.
 let toggleThemeSetting = () => {
-  setThemeSetting(determineThemeSetting() === "dark" ? "light" : "dark");
+  let themeSetting = determineThemeSetting() === "dark" ? "light" : "dark";
+  localStorage.setItem(THEME_CHOICE_KEY, themeSetting);
+  setThemeSetting(themeSetting);
 };
 
-// Change the theme setting and apply the theme.
+// Apply a theme setting without storing it.
 let setThemeSetting = (themeSetting) => {
-  localStorage.setItem("theme", themeSetting);
-
   document.documentElement.setAttribute("data-theme-setting", themeSetting);
 
   applyTheme();
@@ -170,13 +171,18 @@ let transTheme = () => {
   }, 500);
 };
 
-// Reuse a saved theme. Resolve new visits and legacy system settings once on load.
+// A theme the visitor picked with the toggle; the older "theme" key was written on
+// every visit, so it says nothing about a choice and is dropped.
+const THEME_CHOICE_KEY = "theme-choice";
+const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+// The visitor's own choice wins; otherwise dark only when the device is in dark mode.
 let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
+  let themeSetting = localStorage.getItem(THEME_CHOICE_KEY);
   if (themeSetting === "dark" || themeSetting === "light") {
     return themeSetting;
   }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return systemDarkQuery.matches ? "dark" : "light";
 };
 
 // Theme consumers share the same explicit light or dark setting.
@@ -185,9 +191,15 @@ let determineComputedTheme = () => {
 };
 
 let initTheme = () => {
-  let themeSetting = determineThemeSetting();
+  localStorage.removeItem("theme");
+  setThemeSetting(determineThemeSetting());
 
-  setThemeSetting(themeSetting);
+  // Follow the device when it switches between light and dark, unless the visitor chose.
+  systemDarkQuery.addEventListener("change", () => {
+    if (!localStorage.getItem(THEME_CHOICE_KEY)) {
+      setThemeSetting(determineThemeSetting());
+    }
+  });
 
   // Add event listener to the theme toggle button.
   document.addEventListener("DOMContentLoaded", function () {

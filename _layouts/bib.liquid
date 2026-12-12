@@ -116,10 +116,7 @@
         {%- endif -%}
         {%- comment -%} .author-name keeps a name on one line; the list breaks between names. {%- endcomment -%}
         {%- capture author_name -%}{{ author.first | strip }} {{ author_last_html | strip }}{%- endcapture -%}
-        {%- unless forloop.first -%}
-          {%- if forloop.length == 2 -%}{{ ' ' }}{%- else -%},{{ ' ' }}{%- endif -%}
-        {%- endunless -%}
-        {%- if forloop.last and forloop.length > 1 -%}and{{ ' ' }}{%- endif -%}
+        {%- unless forloop.first -%},{{ ' ' }}{%- endunless -%}
         {%- if author_is_self -%}<strong class="author-name">{{ author_name }}</strong>{%- elsif coauthor_url -%}<a class="author-name" href="{{ coauthor_url }}">{{ author_name }}</a>{%- else -%}<span class="author-name">{{ author_name }}</span>{%- endif -%}
       {%- endfor -%}
       {% if entry.annotation %}

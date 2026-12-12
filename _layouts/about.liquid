@@ -60,7 +60,20 @@ layout: default
             {% for entry in section_entries %}
               <li class="experience-item">
                 <a class="experience-logo-slot" href="{{ entry.url }}" aria-label="{{ entry.institution }}">
-                  <img class="experience-logo" src="{{ entry.logo | prepend: '/assets/img/institutions/' | relative_url }}" alt="{{ entry.institution }} logo" loading="lazy" decoding="async" width="200" height="56"{% if entry.logo_scale %} style="--experience-logo-scale: {{ entry.logo_scale }}"{% endif %}>
+                  {% capture logo_style %}{% if entry.logo_scale %} style="--experience-logo-scale: {{ entry.logo_scale }}"{% endif %}{% endcapture %}
+                  {% capture logo_img %}<img class="experience-logo{% if entry.logo_dark %} experience-logo-light{% endif %}" src="{{ entry.logo | prepend: '/assets/img/institutions/' | relative_url }}" alt="{{ entry.institution }} logo" loading="lazy" decoding="async" width="200" height="56"{{ logo_style }}>{% endcapture %}
+                  {% if entry.logo_dark %}
+                    {% comment %}
+                      The institution's own artwork for dark backgrounds lies over the
+                      logo and fades in, in step with the other logos' colour change.
+                    {% endcomment %}
+                    <span class="experience-logo-pair">
+                      {{ logo_img }}
+                      <img class="experience-logo experience-logo-dark" src="{{ entry.logo_dark | prepend: '/assets/img/institutions/' | relative_url }}" alt="" aria-hidden="true" loading="lazy" decoding="async" width="200" height="56"{{ logo_style }}>
+                    </span>
+                  {% else %}
+                    {{ logo_img }}
+                  {% endif %}
                 </a>
                 <div class="experience-info">
                   <div class="experience-heading">

@@ -15,6 +15,7 @@ education:
   - institution: University of Edinburgh
     url: https://www.ed.ac.uk/
     logo: edinburgh.png # masthead logo of https://www.ed.ac.uk/, resized to 600px wide
+    logo_dark: edinburgh-white.png # official white stacked logo (UoE_Stacked Logo_White_v1_160215.png)
     role: Ph.D. Student, School of Informatics
     years: Feb 2026 – Present
     location: Edinburgh, UK
@@ -30,6 +31,7 @@ education:
   - institution: University of Edinburgh
     url: https://www.ed.ac.uk/
     logo: edinburgh.png
+    logo_dark: edinburgh-white.png
     role: B.Eng. (Hons) in Electronics and Computer Science
     years: Sep 2021 – May 2025
     location: Edinburgh, UK
@@ -61,7 +63,7 @@ service:
       location: Malmö, Sweden
 ---
 
-First-year Ph.D. student, [University of Edinburgh](https://www.ed.ac.uk/).
+Ph.D. student, [University of Edinburgh](https://www.ed.ac.uk/).
 
 Supervised by [Prof. Changjian Li](https://enigma-li.github.io/).
 

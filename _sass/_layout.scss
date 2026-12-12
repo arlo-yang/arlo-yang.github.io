@@ -25,9 +25,11 @@ body {
   font-size: 16.5px;
   font-weight: 400;
   font-kerning: normal;
+  // A little tracking opens up the narrow, tall letterforms of LM Roman Demi.
+  letter-spacing: 0.02em;
   line-height: 1.62;
   text-rendering: optimizeLegibility;
-  word-spacing: 0.025em;
+  word-spacing: 0.06em;
   background-color: var(--global-bg-color);
 
   h1,
@@ -508,8 +510,38 @@ body.sticky-bottom-footer {
   }
 }
 
-html[data-theme="dark"] .about-page .experience-logo {
-  filter: brightness(0) invert(1);
+// Logos without dark-background artwork are turned white; a logo that has its
+// own (logo_dark) crossfades to it instead, since inverting can break a mark
+// (Edinburgh's book must stay white). Opacity, unlike display, follows the
+// theme switch's transition, so this logo changes in step with the others.
+.about-page {
+  .experience-logo-pair {
+    display: block;
+    line-height: 0;
+    position: relative;
+  }
+
+  .experience-logo-dark {
+    height: 100%;
+    inset: 0;
+    opacity: 0;
+    position: absolute;
+    width: 100%;
+  }
+}
+
+html[data-theme="dark"] .about-page {
+  .experience-logo { filter: brightness(0) invert(1); }
+
+  .experience-logo-light {
+    filter: none;
+    opacity: 0;
+  }
+
+  .experience-logo-dark {
+    filter: none;
+    opacity: 1;
+  }
 }
 
 @media (max-width: 767.98px) {

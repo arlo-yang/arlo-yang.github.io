@@ -309,10 +309,11 @@ body.sticky-bottom-footer {
 
   }
 
+  // Left edges line up with the section heading, whatever each logo's width.
   .experience-logo-slot {
     align-items: center;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   // Every logo spans the full column width, so none looks shorter than another;

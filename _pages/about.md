@@ -23,7 +23,7 @@ education:
   - institution: Tsinghua University
     url: https://www.tsinghua.edu.cn/en/
     logo: tsinghua.svg # https://en.wikipedia.org/wiki/File:Tsinghua_University_logo_and_wordmark_in_Chinese_and_English_characters.svg
-    logo_scale: 0.95
+    logo_scale: 0.85
     role: Visiting Student
     years: Sep 2025 – Feb 2026
     location: Beijing, China

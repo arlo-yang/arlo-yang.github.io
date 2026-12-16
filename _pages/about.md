@@ -20,6 +20,14 @@ education:
     years: Feb 2026 – Present
     location: Edinburgh, UK
     details: "Supervised by [Prof. Changjian Li](https://enigma-li.github.io/)."
+  - institution: Tsinghua University
+    url: https://www.tsinghua.edu.cn/en/
+    logo: tsinghua.svg # https://en.wikipedia.org/wiki/File:Tsinghua_University_logo_and_wordmark_in_Chinese_and_English_characters.svg
+    logo_scale: 0.98
+    role: Visiting Student
+    years: Sep 2025 – Feb 2026
+    location: Beijing, China
+    details: "Mentored by [Prof. Hao Pan](https://haopan.github.io/)."
   - institution: University of Texas at Austin
     url: https://www.utexas.edu/
     logo: ut-austin.svg # https://www.utexas.edu/themes/coresite/coretheme/images/logo.svg
@@ -37,7 +45,7 @@ education:
     location: Edinburgh, UK
     details: "First-Class Honours."
 
-experience:
+industry:
   - institution: Alibaba Group
     url: https://www.alibabagroup.com/en-US/
     logo: alibaba.png # header logo of https://www.alibabagroup.com/en-US/
@@ -45,13 +53,6 @@ experience:
     role: Research Intern
     location: Remote
     details: "Mentored by [Prof. Hao Zhao](https://air.tsinghua.edu.cn/en/info/1046/1652.htm)."
-  - institution: Tsinghua University
-    url: https://www.tsinghua.edu.cn/en/
-    logo: tsinghua.svg # https://en.wikipedia.org/wiki/File:Tsinghua_University_logo_and_wordmark_in_Chinese_and_English_characters.svg
-    logo_scale: 0.98
-    role: Visiting Student
-    location: Beijing, China
-    details: "Mentored by [Prof. Hao Pan](https://haopan.github.io/)."
 
 service:
   reviewer: "SIGGRAPH Asia, Eurographics, Computer Graphics Forum (CGF)"

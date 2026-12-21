@@ -70,4 +70,4 @@ Supervised by [Prof. Changjian Li](https://enigma-li.github.io/).
 
 I study Articulated Object Generation.
 
-<p class="collab-note"><strong>Happy to discuss research and collaborations.</strong></p>
+<p class="collab-note"><strong>Open to research internship opportunities.</strong></p>

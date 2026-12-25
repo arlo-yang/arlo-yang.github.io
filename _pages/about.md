@@ -51,7 +51,6 @@ industry:
     logo: alibaba.png # header logo of https://www.alibabagroup.com/en-US/
     logo_scale: 0.98
     role: Research Intern
-    location: Remote
     details: "Mentored by [Prof. Hao Zhao](https://air.tsinghua.edu.cn/en/info/1046/1652.htm)."
 
 service:

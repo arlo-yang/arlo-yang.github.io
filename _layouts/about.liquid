@@ -84,7 +84,7 @@ layout: default
                 <div class="experience-info">
                   <div class="experience-heading">
                     <h3><a href="{{ entry.url }}">{{ entry.institution }}</a></h3>
-                    <p class="experience-location">{{ entry.location }}</p>
+                    {% if entry.location %}<p class="experience-location">{{ entry.location }}</p>{% endif %}
                   </div>
                   <div class="experience-role-row">
                     <p class="experience-role">{{ entry.role }}</p>

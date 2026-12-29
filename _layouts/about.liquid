@@ -1,0 +1,134 @@
+---
+layout: default
+---
+<div class="post about-page">
+  <article>
+    <section class="about-intro">
+      {% if page.profile %}
+      <aside class="profile">
+        {% if page.profile.image %}
+          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+          {% if page.profile.image_circular %}
+            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+          {% else %}
+            {% assign profile_image_class = 'img-fluid z-depth-1
+      rounded' %}
+          {% endif %}
+          {% capture sizes %}270px{% endcapture %}
+          {% capture profile_alt %}{{ site.seo_person.name | default: site.first_name }}{% if site.seo_person.job_title %}, {{ site.seo_person.job_title }} at the {{ site.seo_person.affiliation }}{% endif %}{% endcapture %}
+          {%
+            include figure.liquid loading="eager" fetchpriority="high" decoding="async" path=profile_image_path class=profile_image_class sizes=sizes alt=profile_alt
+            cache_bust=true
+          %}
+        {% endif %}
+        {% if page.profile.more_info %}
+          <div class="more-info">{{ page.profile.more_info }}</div>
+        {% endif %}
+      </aside>
+      {% endif %}
+
+      <div class="about-intro-content">
+        <header class="post-header">
+          <h1 class="post-title">
+            {% if site.title == 'blank' %}
+              {{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}
+            {% else %}
+              {{ site.title }}
+            {% endif %}
+          </h1>
+          {% if page.subtitle %}<p class="desc">{{ page.subtitle }}</p>{% endif %}
+        </header>
+        <div>{{ content }}</div>
+        <div class="contact-links" aria-label="Contact links">{% include social.liquid %}</div>
+      </div>
+    </section>
+
+    <!-- Selected papers -->
+    {% if page.selected_papers %}
+      <h2 id="publications-heading">Publications</h2>
+      {% include selected_papers.liquid %}
+    {% endif %}
+
+    {% comment %} Education and Industry share one layout. {% endcomment %}
+    {% assign timeline_sections = 'education,industry' | split: ',' %}
+    {% for section_key in timeline_sections %}
+      {% assign section_entries = page[section_key] %}
+      {% if section_entries %}
+        <section class="experience {{ section_key }}" aria-labelledby="{{ section_key }}-heading">
+          <h2 id="{{ section_key }}-heading">
+            {%- case section_key -%}
+              {%- when 'education' -%}Education &amp; Academic Experience
+              {%- when 'industry' -%}Industry Experience
+              {%- else -%}{{ section_key | capitalize }}
+            {%- endcase -%}
+          </h2>
+          <ul class="experience-list">
+            {% for entry in section_entries %}
+              <li class="experience-item">
+                <a class="experience-logo-slot" href="{{ entry.url }}" aria-label="{{ entry.institution }}">
+                  {% capture logo_style %}{% if entry.logo_scale %} style="--experience-logo-scale: {{ entry.logo_scale }}"{% endif %}{% endcapture %}
+                  {% capture logo_img %}<img class="experience-logo{% if entry.logo_dark %} experience-logo-light{% endif %}" src="{{ entry.logo | prepend: '/assets/img/institutions/' | relative_url }}" alt="{{ entry.institution }} logo" loading="lazy" decoding="async" width="200" height="56"{{ logo_style }}>{% endcapture %}
+                  {% if entry.logo_dark %}
+                    {% comment %}
+                      The institution's own artwork for dark backgrounds lies over the
+                      logo and fades in, in step with the other logos' colour change.
+                    {% endcomment %}
+                    <span class="experience-logo-pair">
+                      {{ logo_img }}
+                      <img class="experience-logo experience-logo-dark" src="{{ entry.logo_dark | prepend: '/assets/img/institutions/' | relative_url }}" alt="" aria-hidden="true" loading="lazy" decoding="async" width="200" height="56"{{ logo_style }}>
+                    </span>
+                  {% else %}
+                    {{ logo_img }}
+                  {% endif %}
+                </a>
+                <div class="experience-info">
+                  <div class="experience-heading">
+                    <h3><a href="{{ entry.url }}">{{ entry.institution }}</a></h3>
+                    {% if entry.location %}<p class="experience-location">{{ entry.location }}</p>{% endif %}
+                  </div>
+                  <div class="experience-role-row">
+                    <p class="experience-role">{{ entry.role }}</p>
+                    {% if entry.years %}<p class="experience-years">{{ entry.years }}</p>{% endif %}
+                  </div>
+                  {% if entry.details %}<div class="experience-with">{{ entry.details | markdownify }}</div>{% endif %}
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    {% endfor %}
+
+    {% if page.service %}
+      <section class="service-activities" aria-labelledby="service-heading">
+        <h2 id="service-heading">Service &amp; Activities</h2>
+        <ul class="activity-list">
+          {% if page.service.reviewer %}
+            <li><span class="activity-label">Reviewer:</span> {{ page.service.reviewer }}</li>
+          {% endif %}
+          {% for talk in page.service.talks %}
+            <li class="activity-talk">
+              <div class="activity-talk-row">
+                <span class="activity-description"><span class="activity-label">Talk:</span> {{ talk.event }}: <a href="{{ talk.url }}">{{ talk.workshop }}</a>{% if talk.paper %} <span class="activity-paper">(paper: {{ talk.paper }})</span>{% endif %}</span>
+                <span class="activity-meta">{{ talk.location }}</span>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    <!-- Social -->
+    {% if page.social %}
+      <div class="social">
+        <div class="contact-icons">{% include social.liquid %}</div>
+
+        <div class="contact-note">{{ site.contact_note }}</div>
+      </div>
+    {% endif %}
+
+    {% if site.newsletter.enabled and site.footer_fixed %}
+      {% include scripts/newsletter.liquid center=true %}
+    {% endif %}
+  </article>
+</div>
